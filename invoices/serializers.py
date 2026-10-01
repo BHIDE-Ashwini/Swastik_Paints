@@ -143,6 +143,24 @@ class DeliveryChallanSerializer(serializers.ModelSerializer):
         return instance
 
 
+<<<<<<< HEAD
+=======
+from decimal import Decimal, ROUND_HALF_UP
+
+from django.db import transaction
+from rest_framework import serializers
+
+from clients.models import Client
+from products.models import Paint
+
+from .models import (
+    DeliveryChallan,
+    Invoice,
+    InvoiceItem,
+)
+
+
+>>>>>>> 423bae7 (Build invoice API)
 class InvoiceItemSerializer(serializers.ModelSerializer):
     paint_name = serializers.CharField(
         source="paint.name",
@@ -179,7 +197,10 @@ class InvoiceItemSerializer(serializers.ModelSerializer):
             raise serializers.ValidationError(
                 "Unit price cannot be negative."
             )
+<<<<<<< HEAD
 
+=======
+>>>>>>> 423bae7 (Build invoice API)
         return value
 
 
@@ -190,7 +211,10 @@ class InvoiceSerializer(serializers.ModelSerializer):
         source="client.name",
         read_only=True,
     )
+<<<<<<< HEAD
 
+=======
+>>>>>>> 423bae7 (Build invoice API)
     created_by = serializers.PrimaryKeyRelatedField(
         read_only=True,
     )
@@ -212,7 +236,10 @@ class InvoiceSerializer(serializers.ModelSerializer):
             "created_by",
             "delivery_challans",
 
+<<<<<<< HEAD
             # Document details
+=======
+>>>>>>> 423bae7 (Build invoice API)
             "po_number",
             "payment_terms",
             "classification",
@@ -260,9 +287,13 @@ class InvoiceSerializer(serializers.ModelSerializer):
             "notes",
             "pdf_file",
 
+<<<<<<< HEAD
             # Items
             "items",
 
+=======
+            "items",
+>>>>>>> 423bae7 (Build invoice API)
             "created_at",
             "updated_at",
         ]
@@ -272,7 +303,11 @@ class InvoiceSerializer(serializers.ModelSerializer):
             "client_name",
             "created_by",
 
+<<<<<<< HEAD
             # Historical billing snapshot
+=======
+            # Server-calculated values
+>>>>>>> 423bae7 (Build invoice API)
             "billing_name",
             "billing_phone",
             "billing_email",
@@ -282,7 +317,10 @@ class InvoiceSerializer(serializers.ModelSerializer):
             "billing_pin_code",
             "billing_gst_number",
 
+<<<<<<< HEAD
             # Server-calculated values
+=======
+>>>>>>> 423bae7 (Build invoice API)
             "subtotal",
             "discount_amount",
             "taxable_amount",
@@ -298,6 +336,7 @@ class InvoiceSerializer(serializers.ModelSerializer):
         ]
 
     def validate(self, attrs):
+<<<<<<< HEAD
         client = attrs.get("client")
 
         if self.instance:
@@ -327,6 +366,10 @@ class InvoiceSerializer(serializers.ModelSerializer):
             delivery_challans = list(
                 self.instance.delivery_challans.all()
             )
+=======
+        client = attrs["client"]
+        delivery_challans = attrs.get("delivery_challans", [])
+>>>>>>> 423bae7 (Build invoice API)
 
         if delivery_challans:
             challan_client_ids = {
@@ -344,6 +387,7 @@ class InvoiceSerializer(serializers.ModelSerializer):
                     }
                 )
 
+<<<<<<< HEAD
             already_invoiced = []
 
             for challan in delivery_challans:
@@ -358,13 +402,24 @@ class InvoiceSerializer(serializers.ModelSerializer):
                     already_invoiced.append(
                         challan.challan_number
                     )
+=======
+            already_invoiced = [
+                challan.challan_number
+                for challan in delivery_challans
+                if challan.invoices.exists()
+            ]
+>>>>>>> 423bae7 (Build invoice API)
 
             if already_invoiced:
                 raise serializers.ValidationError(
                     {
                         "delivery_challans": (
                             "These delivery challans are already "
+<<<<<<< HEAD
                             "linked to another invoice: "
+=======
+                            f"linked to an invoice: "
+>>>>>>> 423bae7 (Build invoice API)
                             f"{', '.join(already_invoiced)}."
                         )
                     }
@@ -375,12 +430,16 @@ class InvoiceSerializer(serializers.ModelSerializer):
     def _calculate_item(self, item):
         quantity = Decimal(item["quantity"])
         unit_price = item["unit_price"]
+<<<<<<< HEAD
 
         line_discount = item.get(
             "line_discount",
             Decimal("0.00"),
         )
 
+=======
+        line_discount = item.get("line_discount", Decimal("0.00"))
+>>>>>>> 423bae7 (Build invoice API)
         gst_percentage = item["gst_percentage"]
 
         gross_amount = quantity * unit_price
@@ -392,9 +451,13 @@ class InvoiceSerializer(serializers.ModelSerializer):
             )
 
         gst_amount = (
+<<<<<<< HEAD
             taxable_amount
             * gst_percentage
             / Decimal("100")
+=======
+            taxable_amount * gst_percentage / Decimal("100")
+>>>>>>> 423bae7 (Build invoice API)
         )
 
         return (
@@ -403,12 +466,16 @@ class InvoiceSerializer(serializers.ModelSerializer):
             gst_amount.quantize(Decimal("0.01")),
         )
 
+<<<<<<< HEAD
     def _calculate_totals(
         self,
         items,
         gst_type,
         additional_charges,
     ):
+=======
+    def _calculate_totals(self, items, gst_type, additional_charges):
+>>>>>>> 423bae7 (Build invoice API)
         subtotal = Decimal("0.00")
         discount_amount = Decimal("0.00")
         taxable_amount = Decimal("0.00")
@@ -418,12 +485,18 @@ class InvoiceSerializer(serializers.ModelSerializer):
             gross, taxable, gst = self._calculate_item(item)
 
             subtotal += gross
+<<<<<<< HEAD
 
+=======
+>>>>>>> 423bae7 (Build invoice API)
             discount_amount += item.get(
                 "line_discount",
                 Decimal("0.00"),
             )
+<<<<<<< HEAD
 
+=======
+>>>>>>> 423bae7 (Build invoice API)
             taxable_amount += taxable
             gst_amount += gst
 
@@ -431,12 +504,18 @@ class InvoiceSerializer(serializers.ModelSerializer):
             cgst_amount = gst_amount / Decimal("2")
             sgst_amount = gst_amount - cgst_amount
             igst_amount = Decimal("0.00")
+<<<<<<< HEAD
 
+=======
+>>>>>>> 423bae7 (Build invoice API)
         elif gst_type == Invoice.GSTType.INTER_STATE:
             cgst_amount = Decimal("0.00")
             sgst_amount = Decimal("0.00")
             igst_amount = gst_amount
+<<<<<<< HEAD
 
+=======
+>>>>>>> 423bae7 (Build invoice API)
         else:
             raise serializers.ValidationError(
                 {"gst_type": "GST type is required."}
@@ -456,15 +535,20 @@ class InvoiceSerializer(serializers.ModelSerializer):
         round_off = rounded_total - total_before_rounding
 
         return {
+<<<<<<< HEAD
             "subtotal": subtotal.quantize(
                 Decimal("0.01")
             ),
+=======
+            "subtotal": subtotal.quantize(Decimal("0.01")),
+>>>>>>> 423bae7 (Build invoice API)
             "discount_amount": discount_amount.quantize(
                 Decimal("0.01")
             ),
             "taxable_amount": taxable_amount.quantize(
                 Decimal("0.01")
             ),
+<<<<<<< HEAD
             "cgst_amount": cgst_amount.quantize(
                 Decimal("0.01")
             ),
@@ -480,6 +564,13 @@ class InvoiceSerializer(serializers.ModelSerializer):
             "round_off": round_off.quantize(
                 Decimal("0.01")
             ),
+=======
+            "cgst_amount": cgst_amount.quantize(Decimal("0.01")),
+            "sgst_amount": sgst_amount.quantize(Decimal("0.01")),
+            "igst_amount": igst_amount.quantize(Decimal("0.01")),
+            "gst_amount": gst_amount.quantize(Decimal("0.01")),
+            "round_off": round_off.quantize(Decimal("0.01")),
+>>>>>>> 423bae7 (Build invoice API)
             "grand_total": rounded_total.quantize(
                 Decimal("0.01")
             ),
@@ -508,7 +599,10 @@ class InvoiceSerializer(serializers.ModelSerializer):
 
     def create(self, validated_data):
         items_data = validated_data.pop("items")
+<<<<<<< HEAD
 
+=======
+>>>>>>> 423bae7 (Build invoice API)
         delivery_challans = validated_data.pop(
             "delivery_challans",
             [],
@@ -520,33 +614,48 @@ class InvoiceSerializer(serializers.ModelSerializer):
             admin = request.user.admin_profile
         except AttributeError:
             raise serializers.ValidationError(
+<<<<<<< HEAD
                 {
                     "detail": (
                         "An active admin profile is required."
                     )
                 }
+=======
+                {"detail": "An active admin profile is required."}
+>>>>>>> 423bae7 (Build invoice API)
             )
 
         if not admin.is_active:
             raise serializers.ValidationError(
+<<<<<<< HEAD
                 {
                     "detail": (
                         "An active admin profile is required."
                     )
                 }
+=======
+                {"detail": "An active admin profile is required."}
+>>>>>>> 423bae7 (Build invoice API)
             )
 
         client = validated_data["client"]
 
+<<<<<<< HEAD
         # Create historical billing snapshot.
+=======
+>>>>>>> 423bae7 (Build invoice API)
         validated_data.update(
             self._client_billing_snapshot(client)
         )
 
+<<<<<<< HEAD
         # Default shipping information from the client.
         shipping_defaults = self._default_shipping_snapshot(
             client
         )
+=======
+        shipping_defaults = self._default_shipping_snapshot(client)
+>>>>>>> 423bae7 (Build invoice API)
 
         for field, value in shipping_defaults.items():
             validated_data.setdefault(field, value)
@@ -558,16 +667,25 @@ class InvoiceSerializer(serializers.ModelSerializer):
 
         gst_type = validated_data.get("gst_type")
 
+<<<<<<< HEAD
+=======
+        # Snapshot product information and calculate line totals.
+>>>>>>> 423bae7 (Build invoice API)
         prepared_items = []
 
         for item in items_data:
             paint = item["paint"]
 
             item["description"] = (
+<<<<<<< HEAD
                 item.get("description")
                 or paint.name
             )
 
+=======
+                item.get("description") or paint.name
+            )
+>>>>>>> 423bae7 (Build invoice API)
             item["hsn_sac_code"] = paint.hsn_sac_code
             item["gst_percentage"] = paint.gst_percentage
 
@@ -577,10 +695,15 @@ class InvoiceSerializer(serializers.ModelSerializer):
 
             if gst_type == Invoice.GSTType.INTRA_STATE:
                 item_gst = gst_amount
+<<<<<<< HEAD
 
             elif gst_type == Invoice.GSTType.INTER_STATE:
                 item_gst = gst_amount
 
+=======
+            elif gst_type == Invoice.GSTType.INTER_STATE:
+                item_gst = gst_amount
+>>>>>>> 423bae7 (Build invoice API)
             else:
                 raise serializers.ValidationError(
                     {"gst_type": "GST type is required."}
@@ -621,6 +744,7 @@ class InvoiceSerializer(serializers.ModelSerializer):
                     delivery_challans
                 )
 
+<<<<<<< HEAD
         return invoice
 
     def update(self, instance, validated_data):
@@ -731,3 +855,6 @@ class InvoiceSerializer(serializers.ModelSerializer):
                 )
 
         return instance
+=======
+        return invoice
+>>>>>>> 423bae7 (Build invoice API)
