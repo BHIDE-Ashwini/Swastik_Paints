@@ -1,0 +1,88 @@
+{% load static %}
+
+<html>
+<div class="container section-title" data-aos="fade-up">
+            <h2>About Us<br></h2>
+            <p><span>Learn More</span> <span class="description-title">About Us</span></p>
+        </div><!-- End Section Title -->
+
+        <div class="container">
+
+            <div class="row gy-4">
+
+                <!-- LEFT COLUMN -->
+                <div class="col-lg-7">
+
+                    <!-- Large Image: FROM LEFT -->
+                    <img src="{% static 'img/about.jpg' %}"
+                         class="img-fluid mb-4"
+                         alt=""
+                         data-aos="fade-right"
+                         data-aos-delay="100">
+
+                    <!-- Contact: FROM BOTTOM -->
+                    <div class="book-a-table"
+                         data-aos="fade-up"
+                         data-aos-delay="400">
+                        <h3>Contact us</h3>
+                        <p>7776083076</p>
+                    </div>
+
+                </div>
+
+                <!-- RIGHT COLUMN -->
+                <div class="col-lg-5">
+
+                    <!-- Information: FROM TOP -->
+                    <div class="content ps-0 ps-lg-5"
+                         data-aos="fade-down"
+                         data-aos-delay="250">
+
+                        {% comment %} <p class="fst-italic"> {% endcomment %}
+                        <p>
+                            At Swastikk Enterprises, we combine quality and innovation to deliver reliable industrial paint solutions. Our expertise spans a wide range of products, including Epoxy, PU, Stoving, Enamel, Primer, Lacquers, and Thinner.
+                        </p>
+
+                        <ul>
+                            <li>
+                                <i class="bi bi-check-circle-fill"></i>
+                                <span>
+                                    Wide Product Range: From heavy-duty coatings to precision finishes, we offer paints that cater to diverse industrial requirements.
+                                </span>
+                            </li>
+
+                            <li>
+                                <i class="bi bi-check-circle-fill"></i>
+                                <span>
+                                    Performance-Driven Solutions: Our products are developed to ensure durability, protection, and long-lasting performance in demanding environments.
+                                </span>
+                            </li>
+
+                            <li>
+                                <i class="bi bi-check-circle-fill"></i>
+                                <span>
+                                    Customer-Focused Approach: We prioritize your specific needs, offering guidance and support to help you find the right solution for your project.
+                                </span>
+                            </li>
+                        </ul>
+
+                        <p>
+                            With a focus on both quality and creativity, we’re committed to helping industries build better, longer-lasting results—one coat at a time.
+                        </p>
+
+                        <div class="position-relative mt-4">
+                            <img src="{% static 'img/about-2.jpg' %}" class="img-fluid" alt="">
+                            <a href="https://www.youtube.com/watch?v=Y7f98aduVJ8"
+                               class="glightbox pulsating-play-btn"></a>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+<script src="{% static 'js/main.js' %}"></script>
+
+{% comment %} <script src="{% static 'js/products.js' %}"></script> {% endcomment %}
+
+</html>
