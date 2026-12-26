@@ -1,0 +1,36 @@
+{% load static %}
+
+<html>
+
+<div class="container position-relative d-flex align-items-center justify-content-between">
+
+            <a href="" class="logo d-flex align-items-center me-auto me-xl-0">
+                <!-- Uncomment the line below if you also wish to use an image logo -->
+                <!-- <img src="{% static 'img/logo.png' %}" alt=""> -->
+                <h1 class="sitename">Swastikk Enterprises</h1>
+                <span>.</span>
+            </a>
+
+            <nav id="navmenu" class="navmenu">
+                <ul>
+                    <li><a href="#hero" class="active">Home<br></a></li>
+                    <li><a href="#products">Menu</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#support-contact">Contact Us</a></li>
+                    <button class="cart-button"
+                            id="cartButton"
+                            type="button">
+                        CART
+                        <span id="cartCount">0</span>
+                    </button>
+                </ul>
+                <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+
+            </nav>
+
+        </div>
+
+
+<script src="{% static 'js/main.js' %}"></script>
+</html>
